@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  /* Light Theme — Iridescent Pearl & Silver Chrome */
+  --background: 276 65% 97%;
+  --foreground: 276 100% 9%;           /* #1A002B */
+  --card: 280 60% 99%;
+  --card-foreground: 276 100% 9%;
+  --primary: 275 86% 36%;              /* #6A0DAD Royal Chrome Purple */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 276 45% 92%;
+  --secondary-foreground: 276 100% 10%;
+  --muted: 276 35% 93%;
+  --muted-foreground: 276 46% 26%;       /* High-contrast deep violet #4B2466 */
+  --accent: 275 90% 55%;               /* #A31AFF */
+  --accent-foreground: 276 100% 9%;
+  --destructive: 350 89% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 12% 72%;
+  --input: 210 12% 76%;
+  --ring: 279 100% 58%;                /* #B829FF */
+  --radius: 1rem;
+
+  --wm-bg-primary: #F8F0FF;
+  --wm-bg-secondary: rgba(255, 255, 255, 0.86);
+  --wm-glass-base: rgba(255, 255, 255, 0.82);
+  --wm-glass-elevated: rgba(255, 255, 255, 0.92);
+  --wm-glass-modal: rgba(252, 238, 255, 0.96);
+  --wm-glass-border: rgba(106, 13, 173, 0.22);
+  --wm-glass-sheen: #FFFFFF;
+  --wm-orb-1: rgba(163, 26, 255, 0.14);
+  --wm-orb-2: rgba(224, 130, 255, 0.18);
+  --wm-text-primary: #1A002B;
+  --wm-text-secondary: #3A1058;
+  --wm-text-muted: #4B2466;
+
+  --wm-card-pad: 1.35rem;
+  --wm-grid-gap: 1.25rem;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Dark Theme — Glossy Purple Chrome & Obsidian */
+  --background: 276 100% 6%;           /* Deep obsidian plum */
+  --foreground: 0 0% 100%;             /* #FFFFFF */
+  --card: 276 100% 9%;                 /* #1A002B */
+  --card-foreground: 0 0% 100%;
+  --primary: 275 100% 55%;             /* #A31AFF Electric Magenta-Purple */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 276 62% 16%;
+  --secondary-foreground: 282 100% 93%; /* #F3D9FF */
+  --muted: 276 60% 14%;
+  --muted-foreground: 282 100% 93%;    /* #F3D9FF */
+  --accent: 275 86% 36%;               /* #6A0DAD */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 350 89% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 10% 58%;
+  --input: 276 48% 22%;
+  --ring: 279 100% 58%;                /* #B829FF */
+
+  --wm-bg-primary: #0D0017;
+  --wm-bg-secondary: #1A002B;
+  --wm-glass-base: rgba(26, 0, 43, 0.48);
+  --wm-glass-elevated: rgba(34, 4, 56, 0.64);
+  --wm-glass-modal: rgba(26, 0, 43, 0.88);
+  --wm-glass-border: rgba(220, 224, 227, 0.22);
+  --wm-glass-sheen: rgba(252, 238, 255, 0.28);
+  --wm-orb-1: rgba(184, 41, 255, 0.24);
+  --wm-orb-2: rgba(138, 43, 226, 0.22);
+  --wm-text-primary: #FFFFFF;
+  --wm-text-secondary: #F3D9FF;
+  --wm-text-muted: #D5A8F5;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-high-contrast="true"] {
+  --wm-glass-border: rgba(58, 62, 66, 0.65);
+}
+
+:root.dark[data-high-contrast="true"] {
+  --wm-bg-primary: #06000b;
+  --wm-glass-base: rgba(26, 0, 43, 0.86);
+  --wm-glass-elevated: rgba(26, 0, 43, 0.94);
+  --wm-glass-border: rgba(252, 238, 255, 0.55);
+}
+
+[data-density="compact"] {
+  --wm-card-pad: 1rem;
+  --wm-grid-gap: 0.9rem;
+}
+
+[data-density="comfortable"] {
+  --wm-card-pad: 1.35rem;
+  --wm-grid-gap: 1.25rem;
+}
+
+[data-density="spacious"] {
+  --wm-card-pad: 1.75rem;
+  --wm-grid-gap: 1.5rem;
+}
+
+:root[data-large-text="true"] {
+  font-size: 18px;
+}
+
+@layer base {
+  * {
+    border-color: var(--wm-glass-border);
+  }
+
+  html,
+  body {
+    min-block-size: 100dvb;
+    background-color: var(--wm-bg-primary);
+    color: var(--wm-text-primary);
+    @apply antialiased font-sans;
+    scrollbar-gutter: stable;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B829FF;
+    outline-offset: 2px;
+  }
+}
+
+/* Glossy Glass Surfaces with Silver Chrome Rim & Top Specular Sheen */
+.wm-glass-base {
+  background: var(--wm-glass-base);
+  border: 1px solid var(--wm-glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--wm-glass-sheen),
+    0 12px 32px -14px rgba(26, 0, 43, 0.55);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+}
+
+.wm-glass-elevated,
+.wm-glass-card {
+  background: var(--wm-glass-elevated);
+  border: 1px solid var(--wm-glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--wm-glass-sheen),
+    0 18px 44px -16px rgba(26, 0, 43, 0.65),
+    0 0 28px -14px rgba(184, 41, 255, 0.25);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+}
+
+.wm-glass-modal {
+  background: var(--wm-glass-modal);
+  border: 1px solid rgba(220, 224, 227, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(252, 238, 255, 0.35),
+    0 24px 52px -12px rgba(26, 0, 43, 0.8),
+    0 0 32px -10px rgba(184, 41, 255, 0.35);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Floating Glossy Chrome Pills / Tabs */
+.wm-glossy-pill {
+  background: var(--wm-glass-base);
+  border: 1px solid var(--wm-glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--wm-glass-sheen),
+    0 6px 18px -6px rgba(26, 0, 43, 0.38);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+}
+
+.wm-glossy-pill:hover {
+  border-color: rgba(224, 130, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 0 #FCEEFF,
+    0 0 20px -4px rgba(184, 41, 255, 0.45);
+}
+
+/* Silver-Bezeled Glossy Purple Chrome Active Tab & Primary Button */
+.wm-glossy-tab-active,
+.wm-neon-btn {
+  position: relative;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px #1A002B;
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(
+      180deg,
+      #FCEEFF 0%,
+      #E082FF 16%,
+      #A31AFF 44%,
+      #6A0DAD 51%,
+      #3B0266 56%,
+      #6A0DAD 82%,
+      #8A2BE2 100%
+    ),
+    linear-gradient(
+      140deg,
+      #FFFFFF 0%,
+      #DCE0E3 28%,
+      #8E959B 65%,
+      #3A3E42 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1px 1px 0 rgba(252, 238, 255, 0.85),
+    0 0 22px -2px rgba(184, 41, 255, 0.55),
+    0 8px 20px -8px rgba(26, 0, 43, 0.75);
+}
+
+.wm-neon-btn:hover,
+.wm-glossy-tab-active:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 1px 0 #FCEEFF,
+    0 0 28px 0 rgba(184, 41, 255, 0.72),
+    0 10px 26px -6px rgba(26, 0, 43, 0.85);
+}
+
+/* Metallic Silver Chrome Outline Button */
+.wm-silver-btn {
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(180deg, var(--wm-glass-elevated), var(--wm-glass-base)),
+    linear-gradient(140deg, #FFFFFF 0%, #DCE0E3 35%, #8E959B 72%, #3A3E42 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1px 0 0 var(--wm-glass-sheen),
+    0 6px 18px -6px rgba(26, 0, 43, 0.4);
+}
+
+.wm-silver-btn:hover {
+  box-shadow:
+    inset 0 1px 0 0 #FCEEFF,
+    0 0 20px -4px rgba(184, 41, 255, 0.45);
+}
+
+/* Hero 3D Glossy Purple Chrome Sphere */
+.wm-chrome-sphere {
+  position: relative;
+  border-radius: 9999px;
+  border: 4px solid transparent;
+  background-image:
+    radial-gradient(
+      circle at 32% 20%,
+      #FCEEFF 0%,
+      #E082FF 16%,
+      #A31AFF 36%,
+      #6A0DAD 52%,
+      #1A002B 67%,
+      #590894 82%,
+      #8A2BE2 100%
+    ),
+    linear-gradient(
+      145deg,
+      #FFFFFF 0%,
+      #DCE0E3 28%,
+      #8E959B 65%,
+      #3A3E42 100%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 3px 10px 0 rgba(252, 238, 255, 0.9),
+    inset 0 -16px 36px -6px rgba(138, 43, 226, 0.75),
+    0 0 80px 10px rgba(184, 41, 255, 0.55),
+    0 34px 70px -10px #1A002B;
+}
+
+.wm-studio-bg {
+  position: relative;
+  background-color: var(--wm-bg-primary);
+}
+
+.wm-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--wm-glass-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--wm-glass-border) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.wm-widget-container {
+  container: widget / inline-size;
+  min-inline-size: 0;
+}
+
+.wm-card-padding {
+  padding: var(--wm-card-pad);
+}
+
+.wm-adaptive-grid {
+  display: grid;
+  gap: var(--wm-grid-gap);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.wm-adaptive-grid[data-cols="8"] {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.wm-adaptive-grid[data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@keyframes wm-lamp-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes wm-sphere-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.wm-lamp-pendulum {
+  transform-origin: top center;
+  animation: wm-lamp-sway 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wm-sphere-float {
+  animation: wm-sphere-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-lamp-pendulum,
+  .wm-sphere-float {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root[data-reduced-motion="true"] .wm-lamp-pendulum,
+:root[data-reduced-motion="true"] .wm-sphere-float {
+  animation: none !important;
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  scroll-behavior: auto !important;
+}
